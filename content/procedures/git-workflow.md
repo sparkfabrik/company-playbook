@@ -45,11 +45,11 @@ We follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0
 [optional footer(s)]
 ```
 
-- **type** – what kind of change: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `ci`, `perf`, `revert`
-- **scope** – the area of the codebase affected (optional but encouraged): e.g. `billing`, `auth`, `api`
-- **subject** – short imperative description, lowercase first letter, no trailing period
-- **body** – motivation and context (wrap at ~72 chars); must include the full issue reference, e.g. `Refs: sparkfabrik/company-playbook#299`
-- **footer** – breaking changes (`BREAKING CHANGE: …`) or issue references (`Closes #12345`)
+- **type**: what kind of change: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `ci`, `perf`, `revert`
+- **scope**: the area of the codebase affected (optional but encouraged): e.g. `billing`, `auth`, `api`
+- **subject**: short imperative description, lowercase first letter, no trailing period
+- **body**: motivation and context (wrap at ~72 chars); must include the full issue reference, e.g. `Refs: sparkfabrik/company-playbook#299`
+- **footer**: breaking changes (`BREAKING CHANGE: …`) or issue references (`Closes #12345`)
 
 ### Examples
 
