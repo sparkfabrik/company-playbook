@@ -1,17 +1,17 @@
 /*
 Title: Merge Requests Policy
 Description: How merge requests are prepared, reviewed, approved and closed
-Sort: 135
+Sort: 0
 */
 
 ## TL;DR
 
 - **One merge request (MR) per issue**, small, linked to the issue, with tests and a changelog entry.
-- **Evidence in the description.** The commands you ran and their output, plus a screenshot or review environment link for user interface (UI) work.
+- **Evidence in the description.** What you verified and its result, plus a screenshot or review environment link for user interface (UI) work.
 - **Automated review first.** Run the PR Agent with `/review` and address every finding before asking a person.
-- **One independent agent review** against the acceptance criteria and the accepted Architecture Decision Records (ADRs) for standard, large and high-risk work.
-- **A person other than the author approves and merges.** High-risk changes need a second reviewer.
-- **Close the issue with a comment** that names what shipped.
+- **One independent agent review** against the acceptance criteria and the accepted Architecture Decision Records (ADRs) for large and high-risk work.
+- **A senior team member other than the author approves and merges.** High-risk changes need a second reviewer who knows the area.
+- **Close the issue after validation**, with a comment that names what shipped.
 
 ## Preparing the merge request
 
@@ -19,9 +19,9 @@ When a team member works on a task, they may create a merge request and set it t
 
 Before requesting review, the author MUST make sure the MR meets these requirements:
 
-- **Small enough to review.** Aim for 100 to 400 changed lines, not counting generated files. Past 1,000 changed lines, split the MR or explain in the description why it cannot be split.
+- **Small enough to review.** Aim for 100 to 400 changed lines, not counting generated files. When an MR grows past 1,000 changed lines, stop, propose the split as follow-up issues, and re-size the work.
 - **Tests not weakened.** No existing test is deleted, skipped or weakened to make the change pass. A test that must change is listed in the description with the reason.
-- **Evidence included.** The description lists the commands run to verify the change and their output, plus a screenshot or a review environment link for UI work.
+- **Evidence included.** The description states what was verified and its result, with a short excerpt of output when it helps, plus a screenshot or a review environment link for UI work. Never paste raw output that contains client identifiers or internal infrastructure details: redact the excerpt. For infrastructure changes, summarize the plan and call out every destroy or replace.
 - **Changelog updated.** The change has its entry in the project's changelog.
 
 ## Automated review
@@ -32,11 +32,11 @@ The bot posts its findings on the merge request; the author must address each on
 
 To re-run the automated review, comment with `/review` in the MR discussion; this will retrigger the PR Agent.
 
-Standard, large and high-risk work also gets one **independent agent review**: a fresh agent session checks the MR against the issue's acceptance criteria and the project's accepted ADRs. It reports correctness gaps only, not style, and runs once per MR. The author addresses its findings the same way as the PR Agent's.
+Large and `risk::high` work also gets one **independent agent review**: a fresh agent session checks the MR against the issue's acceptance criteria and the project's accepted ADRs. It reports correctness gaps only, not style, and runs once per MR. The author addresses its findings the same way as the PR Agent's.
 
 ## Human review
 
-After these prerequisites are met, the author may assign the merge request to another developer for human review. The reviewer reads test changes first, checks the evidence, and then checks the code for correctness, completeness, and adherence to coding standards, leaving comments if necessary. The reviewer MAY send back an MR that arrives without evidence. The author must address reviewer comments before the review is approved.
+After these prerequisites are met, the author assigns the merge request to a senior team member other than the author for human review. The reviewer reads test changes first, checks the evidence, and then checks the code for correctness, completeness, and adherence to coding standards, leaving comments if necessary. The reviewer MAY send back an MR that arrives without evidence. The author must address reviewer comments before the review is approved.
 
 Agent reviews are advisory: the person who approves is accountable for what lands. The author never approves or merges their own MR.
 
@@ -50,4 +50,6 @@ Note on `/describe` (optional but useful): `/describe` can be invoked multiple t
 
 The approver merges the MR, and the author checks the change in the target environment. A change that breaks is reverted first and fixed after.
 
-The issue is closed with a comment that names what shipped. When the issue belongs to an epic, its entry in the epic's task list is ticked.
+The issue is closed after validation, with a comment that names what shipped. When the issue belongs to an epic, its entry in the epic's task list is ticked.
+
+The MR that delivers the plan and the ADRs of large work references the issue without closing it, for example with `Refs: group/project#123` instead of `Closes`. A parent issue closes only when its children meet its acceptance criteria.

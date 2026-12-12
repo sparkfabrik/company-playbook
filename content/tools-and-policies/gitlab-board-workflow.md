@@ -90,18 +90,18 @@ Consider using those only when required because well... less is more. A cluttere
 Large work is split into an epic and child issues, each child sized for one merge request (see the [Development Lifecycle](/ai-development/development-lifecycle)). GitLab Community Edition (CE) has no native epics, so we model them with plain issues:
 
 - **The epic is an issue.** Its title starts with `[EPIC]` and it carries the `EPIC` label.
-- **The epic holds a task list of its children.** Each line references one child issue, and dependencies between children are written as text next to them. Tick a line when its child closes.
-- **Each child points back.** Its description opens with `Part of #<epic>`, and the child is linked to the epic as a related issue (`relates_to`).
+- **The epic holds a task list of its children.** Each line references one child issue with its fully qualified reference (`group/project#123`), so the link works across projects, and dependencies between children are written as text next to them. Tick a line when its child closes.
+- **Each child points back.** Its description opens with `Part of group/project#<epic>`, and the child is linked to the epic as a related issue (`relates_to`).
 
 ```markdown
 ## Child issues
 
-- [x] #101 Add the rate limit configuration
-- [ ] #102 Enforce the limit on public endpoints (after #101)
-- [ ] #103 Document the 429 response
+- [x] acme/backend#101 Add the rate limit configuration
+- [ ] acme/backend#102 Enforce the limit on public endpoints (after acme/backend#101)
+- [ ] acme/frontend#103 Show the 429 error message
 ```
 
-The epic is closed with a comment once all its children are closed.
+The epic is closed with a comment once its children meet the epic's acceptance criteria. Closed children alone are not enough: a child can close without delivering what the epic needs. The merge request that delivers the plan and the Architecture Decision Records references the epic without closing it.
 
 ## Assignees
 
