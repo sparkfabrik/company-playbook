@@ -17,7 +17,7 @@ All this helps us to **shape a better product**, reducing the cognitive load nee
 
 ### What's a Definition of Done?
 
-According to the [_Scrum Alliance_ definition]((https://resources.scrumalliance.org/Article/definition-dod)):
+According to the [_Scrum Alliance_ definition](<(https://resources.scrumalliance.org/Article/definition-dod)>):
 
 > _"Definition of done is a simple list of activities (writing code, coding comments, unit testing, integration testing, release notes, design documents, etc.) that add verifiable/demonstrable value to the product. Focusing on value-added steps allows the team to focus on what must be completed in order to build software while eliminating wasteful activities that only complicate software growth efforts."_
 
@@ -37,11 +37,16 @@ When working on a SparkFabrik project, a task is considered done when:
 - **All the tasks** and dependent services needed to build the feature in the local development environment **are automated and integrated** (no manual tasks to be performed to build from scratch).
 - In case some tasks are not automatable, **clear instructions are provided at the end of the local build process as console outputs**.
 - **The feature is covered with tests**, either unit, functional, or e2e, and the tests are green, significant, and fast.
+- **No existing test is deleted, skipped, or weakened** to make the change pass; a test that must change is listed in the merge request with the reason.
+- **The merge request carries its evidence**: the commands run and their output, plus a screenshot or review environment link for user interface (UI) work, within the size guidance of the [Merge Requests Policy](/tools-and-policies/gitlab-mr-policy).
+- **The changelog has an entry** for the change.
 - **Fixtures** to help QA or perform smoke-tests **are automatically created during the local or review builds** and documented for testers (see below).
 - **Significant QA has been performed** in the local or review environment.
 - **All "To Do" items** listed in the issue **have been checked**.
-- **Code is reviewed** by at least one senior team member.
+- **One independent agent review** has checked the merge request against the acceptance criteria and the accepted Architecture Decision Records (ADRs), for standard, large, and high-risk work, as described in the [Development Lifecycle](/ai-development/development-lifecycle).
+- **Code is reviewed** by at least one senior team member, and by a second reviewer who knows the area for changes labelled `risk::high`.
 - **All Acceptance Criteria**, when present on the issue, **are met**.
+- **The issue is closed with a comment** that names what shipped, and the epic's task list is ticked when the issue belongs to one.
 - **Feature-related information** for current or future team members **have been documented** in a README or project wiki, including:
   - Information to access and test external/integrated services such as accounts, keys, small guides, etc.
   - Accounts, small guides, information for dev/staging/test environments of related services we may depend upon.
