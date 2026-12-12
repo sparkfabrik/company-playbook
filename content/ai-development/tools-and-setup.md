@@ -89,7 +89,7 @@ Claude Code uses the current directory as project context. Type `/` for slash co
 
 **What sets it apart:**
 
-- **Plan mode.** Press `Shift+Tab` twice to enter plan mode. Claude explores and plans without making changes. Use this for anything touching multiple files; the [Development Lifecycle](/ai-development/development-lifecycle#where-the-plan-lives) explains where plans are kept.
+- **Plan mode.** Press `Shift+Tab` twice to enter plan mode. Claude explores and plans without making changes. Use this for anything touching multiple files; the [Development Lifecycle](/ai-development/development-lifecycle#plans) explains where plans are kept.
 - **Full tool use.** Reads, edits, and creates files, runs shell commands, and manages git.
 - **Skills and agent profiles.** Loads skills from `~/.agents/skills/` (system) and `.claude/skills/` (project), and agent profiles from `.claude/agents/` (project) and `~/.claude/agents/` (user).
 - **Subagents.** Delegates tasks to specialized agents that run in their own context window.

@@ -10,16 +10,16 @@ Sort: 0
 - **Evidence in the description.** What you verified and its result, plus a screenshot or review environment link for user interface (UI) work.
 - **Automated review first.** Run the PR Agent with `/review` and address every finding before asking a person.
 - **One independent agent review** against the acceptance criteria and the accepted Architecture Decision Records (ADRs) for large and high-risk work.
-- **A senior team member other than the author approves and merges.** High-risk changes need a second reviewer who knows the area.
+- **A team member other than the author approves and merges.**
 - **Close the issue after validation**, with a comment that names what shipped.
 
 ## Preparing the merge request
 
-When a team member works on a task, they may create a merge request and set it to _Draft_. The merge request should be linked to the corresponding card on the project board by including the card's reference (refs) in the title. Each issue gets one MR; the [Development Lifecycle](/ai-development/development-lifecycle) explains how work is sized and split into issues.
+When a team member works on a task, they may create a merge request and set it to _Draft_. The merge request should be linked to the corresponding card on the project board by including the card's reference (refs) in the title. Each issue gets one MR; the [Development Lifecycle](/ai-development/development-lifecycle) explains how large work is split into issues.
 
 Before requesting review, the author MUST make sure the MR meets these requirements:
 
-- **Small enough to review.** Aim for 100 to 400 changed lines, not counting generated files. When an MR grows past 1,000 changed lines, stop, propose the split as follow-up issues, and re-size the work.
+- **Small enough to review.** Aim for 100 to 400 changed lines, not counting generated files. When an MR grows past 1,000 changed lines, stop, and propose the split as follow-up issues.
 - **Tests not weakened.** No existing test is deleted, skipped or weakened to make the change pass. A test that must change is listed in the description with the reason.
 - **Evidence included.** The description states what was verified and its result, with a short excerpt of output when it helps, plus a screenshot or a review environment link for UI work. Never paste raw output that contains client identifiers or internal infrastructure details: redact the excerpt. For infrastructure changes, summarize the plan and call out every destroy or replace.
 - **Changelog updated.** The change has its entry in the project's changelog.
@@ -36,11 +36,9 @@ Large and `risk::high` work also gets one **independent agent review**: a fresh 
 
 ## Human review
 
-After these prerequisites are met, the author assigns the merge request to a senior team member other than the author for human review. The reviewer reads test changes first, checks the evidence, and then checks the code for correctness, completeness, and adherence to coding standards, leaving comments if necessary. The reviewer MAY send back an MR that arrives without evidence. The author must address reviewer comments before the review is approved.
+After these prerequisites are met, the author assigns the merge request to a team member other than the author for human review. The reviewer reads test changes first, checks the evidence, and then checks the code for correctness, completeness, and adherence to coding standards, leaving comments if necessary. The reviewer MAY send back an MR that arrives without evidence. The author must address reviewer comments before the review is approved.
 
 Agent reviews are advisory: the person who approves is accountable for what lands. The author never approves or merges their own MR.
-
-A change labelled `risk::high` (authentication or authorization, credentials or secrets, client or personal data, payments, database migrations, or anything applied to shared infrastructure) needs a **second human reviewer** who knows the area.
 
 Once the reviewer is satisfied, they approve the merge request. The author then updates the merge request description, using the `/describe` PR Agent command as a starting point.
 

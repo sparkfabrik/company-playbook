@@ -22,7 +22,7 @@ For why we are investing in AI-assisted development, read [Where We Are](/ai-dev
 - **[Tools and Setup](/ai-development/tools-and-setup)** for what is installed and how to use it.
 - **[Claude Code usage and policy](/ai-development/claude-code-usage)** for usage limits, personal use, and which harnesses are authorized.
 - **[Skills and Agents](/ai-development/skills-and-agents)** for the shared resources that customize AI behavior.
-- **[Development Lifecycle](/ai-development/development-lifecycle)** for how we take work from issue to merge with coding agents, sized by scope and risk.
+- **[Development Lifecycle](/ai-development/development-lifecycle)** for how we take work from issue to merge with coding agents.
 - **[Architecture Decision Records](/ai-development/architecture-decision-records)** for recording the decisions that bind people and agents.
 - **[Security](/ai-development/security)** for prompt hygiene, data handling, and incident response.
 

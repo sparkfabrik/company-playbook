@@ -7,7 +7,7 @@ Sort: 25
 
 - **Never put credentials, personal data, or client secrets in prompts.** Treat prompts like emails.
 - **Human review is the primary safeguard.** No configuration replaces reading what the agent changed before you commit it.
-- **High-risk changes get a second reviewer.** Continuous integration (CI) runs security scans on every merge request, and changes to a project's high-risk paths need a second person who knows the area.
+- **High-risk changes get an extra review.** Continuous integration (CI) runs security scans on every merge request, and changes to a project's high-risk paths get an independent agent review.
 - **The organization's managed policy sets the guardrails.** It read-blocks secret files and defines which operations need confirmation, and you cannot override it from a session.
 - **Your data is not used for training** on the commercial plans we use for work.
 - **If a secret is committed**: revoke first, clean history second, notify the team.
@@ -84,7 +84,7 @@ Security flaws in generated code do not disappear as models improve, so agent ou
 
 - **CI runs security scans.** Dependency, secret, and static analysis scans run on every merge request. A finding is fixed or explained in the merge request before review.
 - **Each project lists its high-risk paths.** The project's `AGENTS.md` names the code that handles authentication or authorization, credentials or secrets, client or personal data, payments, database migrations, and anything applied to shared infrastructure.
-- **High-risk changes get a second reviewer.** A change to those paths carries the `risk::high` label and needs a second human reviewer who knows the area, whatever its size.
+- **High-risk changes get an independent agent review.** A change to those paths carries the `risk::high` label and gets one agent review in a fresh session, whatever its size.
 
 ## Data handling by provider
 

@@ -81,7 +81,7 @@ Every project's `AGENTS.md` states the rule: the ADRs on the main branch are bin
 The [Development Lifecycle](/ai-development/development-lifecycle) decides when a record is written and merged:
 
 - **ADRs before code.** A structural or hard-to-reverse decision makes the work large. Its ADRs go in their own merge request, together with the plan, reviewed and merged before implementation starts. That merge request references the issue without closing it. A throwaway spike may come before it to test an option.
-- **A decision found during the build stops the build.** The developer re-sizes the work as large and merges the ADR before continuing.
+- **A decision found during the build stops the build.** The work becomes large work, and the ADR is merged before the build continues.
 - **Decisions that fail are superseded.** A decision that fails during the work gets a new record that supersedes it; the accepted record is not edited.
 
 If you are choosing _between technologies or structures_, it is an ADR; if you are describing _what a feature must do_, it is an acceptance criterion on the issue.

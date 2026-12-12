@@ -268,4 +268,4 @@ The change is reviewed and merged with the ADRs, in their own merge request, bef
 
 **Close it without archiving.** When the epic closes, move each logged surprise or decision into an ADR or the epic's closing comment, note the last commit that held the change, and delete the change folder.
 
-Projects without OpenSpec keep the plan in `doc/plans/issue-<n>.md`, as described in [Where the plan lives](/ai-development/development-lifecycle#where-the-plan-lives).
+Projects without OpenSpec keep the plan in `doc/plans/issue-<n>.md`, as described in [Plans](/ai-development/development-lifecycle#plans).

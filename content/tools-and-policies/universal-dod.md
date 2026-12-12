@@ -46,7 +46,7 @@ When working on a SparkFabrik project, a task is done, and ready for validation,
 - **Significant QA has been performed** in the local or review environment.
 - **All "To Do" items** listed in the issue **have been checked**.
 - **One independent agent review** has checked the merge request against the acceptance criteria and the accepted Architecture Decision Records (ADRs), for large and high-risk work, as described in the [Development Lifecycle](/ai-development/development-lifecycle).
-- **Code is reviewed and approved** by at least one senior team member other than the author, and by a second reviewer who knows the area for changes labelled `risk::high`.
+- **Code is reviewed and approved** by at least one team member other than the author.
 - **All Acceptance Criteria**, when present on the issue, **are met**.
 - **Feature-related information** for current or future team members **have been documented** in a README or project wiki, including:
   - Information to access and test external/integrated services such as accounts, keys, small guides, etc.
