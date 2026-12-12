@@ -30,15 +30,15 @@ We follow one lifecycle with coding agents for application and platform work. Th
 
 Every issue is sized at intake, and the size sets the steps:
 
-| Size         | Scope                                                                                                              | Steps                                                                                                                                            |
-| ------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Small**    | A fix or change that fits one MR and needs no design choice (bug, copy change, dependency bump)                    | Issue with acceptance criteria, one MR built in one session. Plan mode if useful.                                                                |
-| **Standard** | A feature that fits one MR                                                                                         | Issue with a precise contract and examples, the approved plan posted on the issue, one MR built in the same session.                             |
-| **Large**    | More than one MR, or any structural or hard-to-reverse decision (a new module, a migration, a platform capability) | Plan reviewed in a fresh context and by a person, plan and ADRs merged in their own MR before code, an epic with child issues, one MR per child. |
+| Size         | Scope                                                                                                                                        | Steps                                                                                                                                            |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Small**    | A fix or change that fits one MR and needs no design choice (bug, copy change, dependency bump)                                              | Issue with acceptance criteria, one MR built in one session. Plan mode if useful.                                                                |
+| **Standard** | A feature that fits one MR                                                                                                                   | Issue with a precise contract and examples, the approved plan posted on the issue, one MR built in the same session.                             |
+| **Large**    | More than one MR, work that spans sessions, or any structural or hard-to-reverse decision (a new module, a migration, a platform capability) | Plan reviewed in a fresh context and by a person, plan and ADRs merged in their own MR before code, an epic with child issues, one MR per child. |
 
 **Risk overrides size.** A change is high risk when it touches authentication or authorization, credentials or secrets, client or personal data, payments, database migrations, or anything applied to shared infrastructure. A high-risk change takes at least the standard path whatever its size, carries the `risk::high` label, gets one independent agent review, and needs a second human reviewer who knows the area. Each project lists its high-risk paths in its `AGENTS.md`.
 
-**Re-size when the work grows.** If the work grows past one MR during the build, or a structural decision appears, the developer stops, relabels the issue and takes the missing steps.
+**Re-size when the work grows.** If the work grows past one MR during the build, has to continue in another session, or a structural decision appears, the developer stops, relabels the issue and takes the missing steps.
 
 ## The seven steps
 

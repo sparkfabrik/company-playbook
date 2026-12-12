@@ -54,7 +54,7 @@ We follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0
 - **scope**: the area of the codebase affected (optional but encouraged): e.g. `billing`, `auth`, `api`
 - **subject**: short imperative description, lowercase first letter, no trailing period
 - **body**: motivation and context (wrap at ~72 chars); must include the full issue reference, e.g. `Refs: sparkfabrik/company-playbook#299`
-- **footer**: breaking changes (`BREAKING CHANGE: ...`) or fully qualified issue references (`Closes: group/project#12345`)
+- **footer**: breaking changes (`BREAKING CHANGE: ...`) or fully qualified issue references (`Closes: group/project#12345` when the merge finishes the issue; `Refs: group/project#12345` when client validation or other children still follow)
 
 ### Examples
 

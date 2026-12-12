@@ -91,7 +91,7 @@ Large work is split into an epic and child issues, each child sized for one merg
 
 - **The epic is an issue.** Its title starts with `[EPIC]` and it carries the `EPIC` label.
 - **The epic holds a task list of its children.** Each line references one child issue with its fully qualified reference (`group/project#123`), so the link works across projects, and dependencies between children are written as text next to them. Tick a line when its child closes.
-- **Each child points back.** Its description opens with `Part of group/project#<epic>`, and the child is linked to the epic as a related issue (`relates_to`).
+- **Each child points back.** Its description opens with `Part of group/project#<epic>` (right after the AI attribution header when an agent writes it), and the child is linked to the epic as a related issue (`relates_to`).
 
 ```markdown
 ## Child issues
@@ -101,7 +101,7 @@ Large work is split into an epic and child issues, each child sized for one merg
 - [ ] acme/frontend#103 Show the 429 error message
 ```
 
-The epic is closed with a comment once its children meet the epic's acceptance criteria. Closed children alone are not enough: a child can close without delivering what the epic needs. The merge request that delivers the plan and the Architecture Decision Records references the epic without closing it.
+The epic is closed with a comment once its children meet the epic's acceptance criteria. Closed children alone are not enough: a child can close without delivering what the epic needs. The merge request that delivers the plan and the Architecture Decision Records references the intake issue without closing it; the epic is linked once it exists.
 
 ## Assignees
 
