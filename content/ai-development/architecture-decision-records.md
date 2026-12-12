@@ -35,7 +35,7 @@ If the team would want to know about the choice a year from now before changing 
 
 We follow [Michael Nygard's format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions): Title, Status, Context, Decision, Consequences. One or two pages, full sentences, written as a conversation with a future developer.
 
-Records live in `doc/adr/`, named `NNNN-short-noun-phrase.md` and numbered chronologically. A record is **proposed** while its merge request is open and **accepted** once it merges. The author switches the status to accepted in both the frontmatter and the body before the merge, and the approver checks it in the revision being merged: a record merged as proposed stays nonbinding for every agent that reads it. Numbers are never reused, and an accepted record is never edited to change the decision: a reversed decision is marked **superseded** by the record that replaces it, and both stay in the repository.
+Records live in `doc/adr/`, named `NNNN-short-noun-phrase.md` and numbered chronologically. A record is written with the status **accepted** from the start: its merge request is the proposal, and the record is in force once it merges, so no status needs changing after the review. Records whose status still says proposed on the main branch predate this rule; update them to accepted when you touch them. Numbers are never reused, and an accepted record is never edited to change the decision: a reversed decision is marked **superseded** by the record that replaces it, and both stay in the repository.
 
 On top of the Nygard body, every record carries a **YAML frontmatter block**:
 
@@ -68,13 +68,13 @@ The frontmatter mirrors the body (`title` is the H1, `status` and `date` match t
 
 The frontmatter exists because machines read it:
 
-- **The generated `AGENTS.md` lists accepted records only.** On Firestarter projects, the SparkFabrik Composer plugin scans `doc/adr` on every package run and adds the accepted records to the generated `AGENTS.md`, each as a linked title and one line, or a link to the ADR index. An agent entering the codebase sees the decisions in its very first context load without filling its context with every record.
+- **The generated `AGENTS.md` lists the records in force.** On Firestarter projects, the SparkFabrik Composer plugin scans `doc/adr` on every package run and adds every record except superseded, deprecated and rejected ones to the generated `AGENTS.md`, each as a linked title and one line; a status other than accepted shows next to the title. An agent entering the codebase sees the decisions in its very first context load without filling its context with every record.
 - **Packages ship base decision sets.** Infrastructure packages contribute the standing decisions of their stack (one subfolder per package under `doc/adr`), so a new project starts with its foundational choices already recorded instead of an empty folder.
 - **The `adr-creator` skill writes the standard.** The shared [sf-agents-harness](https://github.com/sparkfabrik/sf-agents-harness) skill walks you through creating a record conversationally, writes the frontmatter, backfills it on legacy records, and keeps the index current.
 
 ## Accepted ADRs bind agents
 
-Every project's `AGENTS.md` states the rule: accepted ADRs are binding, proposed ones are not, and an agent that finds a conflict between the code it is asked to write and an accepted ADR stops and asks. The same holds for people: to work against a decision, write a superseding record first.
+Every project's `AGENTS.md` states the rule: the ADRs on the main branch are binding unless superseded, deprecated or rejected, and an agent that finds a conflict between the code it is asked to write and an accepted ADR stops and asks. The same holds for people: to work against a decision, write a superseding record first.
 
 ## ADRs in the development lifecycle
 

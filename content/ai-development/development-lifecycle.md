@@ -58,7 +58,7 @@ Each step names its output and who approves it. Small work skips steps 2 to 4, a
 
 2. **Plan.** The developer works out the approach with the agent in plan mode, or asks the agent to read the relevant code and ADRs and then interview them until it can write the plan. For standard work, the approved plan is posted as a comment on the issue, a few lines when the issue is precise, and the build continues in the same session. For large work, a reviewer in a fresh context (a new agent session) checks the plan once for correctness gaps and missing cases, not style; the developer fixes what is material, with a second round at most, and a senior engineer approves it.
 
-3. **Decide.** Every structural or hard-to-reverse choice becomes an ADR, following the [Architecture Decision Records](/ai-development/architecture-decision-records) page, and makes the work large. The plan and the ADRs go in their own MR, reviewed and merged before implementation starts. That MR references the issue without closing it, and its approver checks that each record says `accepted` before merging. ADRs record technical decisions only: a product rule the issue leaves open (what a member pays, how long something lasts) goes back to the issue author as a question.
+3. **Decide.** Every structural or hard-to-reverse choice becomes an ADR, following the [Architecture Decision Records](/ai-development/architecture-decision-records) page, and makes the work large. The plan and the ADRs go in their own MR, reviewed and merged before implementation starts. That MR references the issue without closing it; its records are written as `accepted`, because the MR itself is the proposal. ADRs record technical decisions only: a product rule the issue leaves open (what a member pays, how long something lasts) goes back to the issue author as a question.
 
 4. **Break down.** Large work becomes an epic whose task list holds the child issues, following the [epic convention](/tools-and-policies/gitlab-board-workflow#epics). Each child is sized for one MR and carries acceptance criteria as concrete examples, with dependencies written as text.
 
@@ -72,7 +72,7 @@ The [Universal Definition of Done](/tools-and-policies/universal-dod) lists the 
 
 ## Four rules at every size
 
-- **Accepted ADRs bind agents.** The project's `AGENTS.md` says so: an agent that finds a conflict between the code it is asked to write and an accepted ADR stops and asks. Proposed ADRs are not binding.
+- **Accepted ADRs bind agents.** The project's `AGENTS.md` says so: an agent that finds a conflict between the code it is asked to write and an ADR in force stops and asks.
 - **Open product questions stop the agent.** The project's `AGENTS.md` says: when an issue leaves a product rule open and the code and ADRs do not settle it, ask the issue author and stop. The agent never decides a product rule itself, in code or in an ADR.
 - **Context files stay short.** `AGENTS.md` holds what the agent cannot read from the code: commands, high-risk paths, the ADR rule. It links to the ADR index instead of copying it. A rule that must never be broken becomes a CI check or a hook, not a stronger sentence.
 - **A person owns every merge.** Agent reviews are advisory; the approver is accountable for what lands. GitLab Community Edition (CE) cannot require approvals, so on GitLab CE protected branches restrict who can merge and the team holds the rule.
@@ -146,7 +146,7 @@ See [Skills and Agents](/ai-development/skills-and-agents) for how shared skills
 ```markdown
 ## Decisions
 
-Accepted ADRs in `doc/adr/` are binding. If a task conflicts with one, stop and ask. Proposed ADRs are not binding.
+ADRs in `doc/adr/` are binding unless superseded, deprecated or rejected. If a task conflicts with one, stop and ask.
 
 When an issue leaves a product rule open (what a user pays, how long something lasts, who may do what) and the code and ADRs do not settle it, ask the issue author on the issue and stop. Never decide it yourself.
 
