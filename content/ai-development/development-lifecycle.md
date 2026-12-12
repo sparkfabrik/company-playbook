@@ -134,7 +134,7 @@ A project that already uses OpenSpec MAY keep the plan of large work as an OpenS
 
 ## Guidance for agents
 
-Agents size and plan the work with their own judgement against this page. The `sf-sdlc` skill only fixes the conventions their output follows: where plans and ADRs go, asking the issue author on open product rules, and how issues and MRs are linked and closed. Each step uses the skill that owns it:
+Agents decide how much to plan with their own judgement; the sizing above guides the people who review their plans and MRs. The organization-wide Claude Code instructions give agents the conventions their output follows: asking the issue author on open product rules, where plans and ADRs go, and how issues and MRs are linked and closed. Each step uses the skill that owns it:
 
 - **`glab` or `gh`** for issues, epics, comments and MRs
 - **`sf-commit-convention`** for branch names and commit messages

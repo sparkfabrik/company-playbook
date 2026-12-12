@@ -89,7 +89,7 @@ Claude Code does not read `~/.agents/skills/` directly. Sparkdock bridges this b
 
 System skills are installed globally and available in every project, in every session. Sparkdock syncs them from the shared catalog.
 
-The catalog groups skills into categories. The **system** category is always installed and covers the tooling everyone shares, including the `glab` and `gh` CLI skills, the SparkFabrik commit convention and writing style, document co-authoring, and container build conventions. The `sf-sdlc` skill sets the conventions of the [Development Lifecycle](/ai-development/development-lifecycle) for issue work, such as where plans and Architecture Decision Records go and which skill owns each step.
+The catalog groups skills into categories. The **system** category is always installed and covers the tooling everyone shares, including the `glab` and `gh` CLI skills, the SparkFabrik commit convention and writing style, document co-authoring, and container build conventions.
 
 Other categories are **opt-in** and cover work that only some people do, such as Angular, Drupal, Terraform, and security engagements. Enable or disable a category globally:
 
