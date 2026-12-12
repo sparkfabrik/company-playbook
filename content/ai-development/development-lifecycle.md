@@ -134,7 +134,7 @@ A project that already uses OpenSpec MAY keep the plan of large work as an OpenS
 
 ## Guidance for agents
 
-The `sf-sdlc` skill drives issue work: it sizes the issue, stops on open product questions, follows the path for the size, and builds the MR. It hands each step to the skill that owns it:
+Agents size and plan the work with their own judgement against this page. The `sf-sdlc` skill only fixes the conventions their output follows: where plans and ADRs go, asking the issue author on open product rules, and how issues and MRs are linked and closed. Each step uses the skill that owns it:
 
 - **`glab` or `gh`** for issues, epics, comments and MRs
 - **`sf-commit-convention`** for branch names and commit messages
