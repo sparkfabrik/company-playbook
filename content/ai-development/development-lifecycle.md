@@ -32,18 +32,15 @@ We follow one lifecycle with coding agents for application and platform work. Th
 4. **Review.** The MR follows the [Merge Requests Policy](/tools-and-policies/gitlab-mr-policy): CI gates and the automated review, evidence in the description, and approval by a team member other than the author.
 5. **Ship and close.** The approver merges, and the author checks the change in the target environment. A change that breaks is reverted first and fixed after. The issue closes after validation, with a comment that names what shipped.
 
-Work waiting for client validation stays behind a feature flag or in a review environment and does not block the merge. The [Universal Definition of Done](/tools-and-policies/universal-dod) lists the checks a task passes before validation and before its issue closes.
+Work waiting for client validation stays behind a feature flag or in a review environment and does not block the merge.
 
 ## Large work
 
 Work is large when it needs more than one MR, continues across sessions, or carries a structural or hard-to-reverse decision such as a new module, a migration or a platform capability. Work that grows into this during the build stops and takes the steps below.
 
-- **The plan is reviewed.** A reviewer in a fresh context (a new agent session) checks it once for correctness gaps and missing cases, then a person reads it.
-- **Decisions are merged first.** The plan and the ADRs go in their own MR, merged before implementation. That MR references the issue without closing it, and its ADRs are written as `accepted`, because the MR itself is the proposal. See [Architecture Decision Records](/ai-development/architecture-decision-records).
-- **The work becomes an epic.** Its task list holds child issues sized for one MR each, following the [epic convention](/tools-and-policies/gitlab-board-workflow#epics). Each child starts in a fresh session from its issue and the merged plan.
-- **The MRs get one independent agent review**, in a fresh session, against the acceptance criteria and the accepted ADRs.
-
-A parent issue closes only when its children meet its acceptance criteria.
+- **Decisions are merged first.** A fresh agent session checks the plan once for correctness gaps and missing cases. The plan and its ADRs then go in their own MR, merged before implementation. That MR references the issue without closing it, and its ADRs are written as `accepted`, because the MR itself is the proposal. See [Architecture Decision Records](/ai-development/architecture-decision-records).
+- **The issue becomes an epic.** It takes the `[EPIC]` title prefix and the `EPIC` label, and its task list holds child issues sized for one MR each, following the [epic convention](/tools-and-policies/gitlab-board-workflow#epics). Each child starts in a fresh session from its issue and the merged plan.
+- **Each MR gets one independent agent review**, in a fresh session, against the acceptance criteria and the accepted ADRs.
 
 ## High-risk changes
 
@@ -63,15 +60,7 @@ A plan states intent and decisions, not code. A plan posted on an issue fits in 
 - **Acceptance criteria**: concrete examples of input and expected result
 - **Verification and rollback**: how each step is proved, and how to undo it
 
-Only large work commits its plan, as `doc/plans/issue-<n>.md` with a progress section and a decision log, so a new session can resume from it. Other plan files are drafts: delete them instead of committing them. When the epic closes, late decisions move into ADRs or the epic's closing comment, and the plan file is deleted.
-
-Claude Code writes plan-mode files outside the project by default. To keep them in the repository, set `plansDirectory` in the project's `.claude/settings.json`:
-
-```json
-{
-  "plansDirectory": "./doc/plans"
-}
-```
+Only large work commits its plan, as `doc/plans/issue-<n>.md` with a progress section and a decision log, so a new session can resume from it. Plan-mode drafts stay outside the repository and are never committed. When the epic closes, late decisions move into ADRs or the epic's closing comment, and the plan file is deleted.
 
 ## Infrastructure and platform work
 
@@ -83,15 +72,13 @@ Infrastructure follows the same flow, with these additions:
 - **Apply.** A person approves every apply, and the apply uses the reviewed plan. Agents run plans and checks with read-only credentials, apply only where the repository's CI allows it, and never approve their own change.
 - **Release.** Packages and components are released from their own MR, and consumers update their pins in follow-up MRs.
 
-Cloud resources are requested with a merge request to the platform team's code generator, never created by hand.
-
 ## OpenSpec
 
 [OpenSpec](/ai-development/openspec-reference) is optional. A project that already uses it MAY keep the plan of large work as an OpenSpec change instead of `doc/plans/issue-<n>.md`, with no behavior specs, deleted when the epic closes. See [Using OpenSpec for large plans](/ai-development/openspec-reference#using-openspec-for-large-plans).
 
 ## Guidance for agents
 
-The organization-wide Claude Code instructions give every agent the shared conventions: where plans and ADRs go, how issues and MRs are linked and closed, and when to stop and ask. When the issue and the accepted ADRs leave a product rule open (what a user pays, how long something lasts, who may do what), the agent asks the issue author. Current behavior and proposed ADRs do not settle a new rule.
+The [organization-wide Claude Code instructions](/ai-development/claude-code-usage#org-managed-settings) give every agent the shared conventions: where plans and ADRs go, how issues and MRs are linked and closed, and when to stop and ask. When the issue and the accepted ADRs leave a product rule open (what a user pays, how long something lasts, who may do what), the agent asks the issue author. Current behavior and ADRs that are not yet merged do not settle a new rule.
 
 Each step uses the skill that owns it:
 
@@ -117,7 +104,6 @@ Changes under `src/auth/` and `migrations/` take the `risk::high` label.
 ## References
 
 - [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (plan mode, interviews, fresh-session review)
-- [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference#plansdirectory) (`plansDirectory`)
 - [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html), Google engineering practices
 - [Working in small batches](https://dora.dev/capabilities/working-in-small-batches/), DevOps Research and Assessment (DORA)
 - [Documenting Architecture Decisions](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions), Michael Nygard

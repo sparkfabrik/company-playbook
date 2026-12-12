@@ -19,7 +19,7 @@ When a team member works on a task, they may create a merge request and set it t
 
 Before requesting review, the author MUST make sure the MR meets these requirements:
 
-- **Small enough to review.** Aim for 100 to 400 changed lines, not counting generated files. When an MR grows past 1,000 changed lines, stop, and propose the split as follow-up issues.
+- **Small enough to review.** Aim for 100 to 400 changed lines, not counting generated files. When an MR grows well past that, propose a split into follow-up issues.
 - **Tests not weakened.** No existing test is deleted, skipped or weakened to make the change pass. A test that must change is listed in the description with the reason.
 - **Evidence included.** The description states what was verified and its result, with a short excerpt of output when it helps, plus a screenshot or a review environment link for UI work. Never paste raw output that contains client identifiers or internal infrastructure details: redact the excerpt. For infrastructure changes, summarize the plan and call out every destroy or replace.
 - **Changelog updated.** The change has its entry in the project's changelog.
@@ -40,7 +40,7 @@ After these prerequisites are met, the author assigns the merge request to a tea
 
 Agent reviews are advisory: the person who approves is accountable for what lands. The author never approves or merges their own MR.
 
-Once the reviewer is satisfied, they approve the merge request. The author then updates the merge request description, using the `/describe` PR Agent command as a starting point.
+Once the reviewer is satisfied, they approve the merge request. The author keeps the description current, and the `/describe` PR Agent command is a useful starting point.
 
 Note on `/describe` (optional but useful): `/describe` can be invoked multiple times to refresh the MR description. It preserves any manual description previously written by humans, so it's safe to run again later in the review lifecycle (for example to summarise fixes introduced during review).
 

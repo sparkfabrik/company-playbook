@@ -77,6 +77,8 @@ Here we provide the most common cases we use labels for. Labels may be configure
 
 1. **Rejected:** This label is used to indicate that a task has been rejected. It's typically used when a task has been evaluated by both parties and determined not to be necessary or feasible.
 
+1. **risk::high:** This label marks a change that touches authentication or authorization, credentials or secrets, client or personal data, payments, database migrations, or shared infrastructure. Its merge request gets one independent agent review, as described in the [Development Lifecycle](/ai-development/development-lifecycle#high-risk-changes).
+
 1. **Estimate approved:** This label is used for issues that have been estimated and approved for implementation. It's typically used in maintenance (but also on projects) when a task has been scoped and cost-estimated, and both parties have agreed on the estimated effort required. This may be part of a "Definition of Ready", together with thorough, complete requirements.
 
 ### Subteams accountabilities
@@ -87,7 +89,7 @@ Consider using those only when required because well... less is more. A cluttere
 
 ## Epics
 
-Large work is split into an epic and child issues, each child sized for one merge request (see the [Development Lifecycle](/ai-development/development-lifecycle)). GitLab Community Edition (CE) has no native epics, so we model them with plain issues:
+Large work turns its issue into an epic with child issues, each child sized for one merge request (see the [Development Lifecycle](/ai-development/development-lifecycle)). GitLab Community Edition (CE) has no native epics, so we model them with plain issues:
 
 - **The epic is an issue.** Its title starts with `[EPIC]` and it carries the `EPIC` label.
 - **The epic holds a task list of its children.** Each line references one child issue with its fully qualified reference (`group/project#123`), so the link works across projects, and dependencies between children are written as text next to them. Tick a line when its child closes.
@@ -101,7 +103,7 @@ Large work is split into an epic and child issues, each child sized for one merg
 - [ ] acme/frontend#103 Show the 429 error message
 ```
 
-The epic is closed with a comment once its children meet the epic's acceptance criteria. Closed children alone are not enough: a child can close without delivering what the epic needs. The merge request that delivers the plan and the Architecture Decision Records references the intake issue without closing it; the epic is linked once it exists.
+The epic is closed with a comment once its children meet the epic's acceptance criteria. Closed children alone are not enough: a child can close without delivering what the epic needs. The merge request that delivers the plan and the Architecture Decision Records references the epic issue without closing it.
 
 ## Assignees
 

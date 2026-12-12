@@ -59,7 +59,7 @@ Claude Code is general-purpose out of the box. We extend it in two ways.
 
 **Skills and agent profiles** customize how the agent behaves, adding domain knowledge, safety protocols, and role-specific configurations. SparkFabrik maintains a shared catalog, synced to your machine automatically by sparkdock. You can also create your own, and each project can define its own alongside the code. See [Skills and Agents](/ai-development/skills-and-agents) for how they work and where they live.
 
-**The development lifecycle** adds structure to how we use AI on non-trivial work. Instead of jumping straight to code, we size the issue, plan the approach, and record structural choices as Architecture Decision Records (ADRs) that the agent must follow and reviewers can verify against. See [Development Lifecycle](/ai-development/development-lifecycle) for the steps.
+**The development lifecycle** adds structure to how we use AI on non-trivial work. Instead of jumping straight to code, we plan the approach and record structural choices as Architecture Decision Records (ADRs) that the agent must follow and reviewers can verify against. See [Development Lifecycle](/ai-development/development-lifecycle) for the steps.
 
 ## Beyond development
 
