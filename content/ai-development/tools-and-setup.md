@@ -85,11 +85,11 @@ claude -p "your prompt"        # one-shot mode (non-interactive, see warning bel
 
 > **Cost warning**: `claude -p` draws from a separate Agent SDK monthly credit, not your interactive usage limits. Once the credit is exhausted, usage is billed at API rates. See [Agent SDK and headless usage](#agent-sdk-and-headless-usage) below.
 
-Claude Code uses the current directory as project context. Type `/` for slash commands, including the `/opsx:*` commands for OpenSpec workflows.
+Claude Code uses the current directory as project context. Type `/` for slash commands, including the `/opsx:*` commands in projects that use OpenSpec.
 
 **What sets it apart:**
 
-- **Plan mode.** Press `Shift+Tab` twice to enter plan mode. Claude explores and plans without making changes. Use this for anything touching multiple files.
+- **Plan mode.** Press `Shift+Tab` twice to enter plan mode. Claude explores and plans without making changes. Use this for anything touching multiple files; the [Development Lifecycle](/ai-development/development-lifecycle#where-the-plan-lives) explains where plans are kept.
 - **Full tool use.** Reads, edits, and creates files, runs shell commands, and manages git.
 - **Skills and agent profiles.** Loads skills from `~/.agents/skills/` (system) and `.claude/skills/` (project), and agent profiles from `.claude/agents/` (project) and `~/.claude/agents/` (user).
 - **Subagents.** Delegates tasks to specialized agents that run in their own context window.
@@ -126,13 +126,13 @@ Sparkdock still provisions both tools, so they install on every workstation. Ins
 
 ## OpenSpec
 
-[OpenSpec](https://openspec.dev) is a framework for capturing requirements, design decisions, and implementation tasks as structured artifacts before and during AI-assisted development. Sparkdock installs it as an npm package. Verify with:
+[OpenSpec](https://openspec.dev) is an optional framework for capturing requirements, design decisions, and implementation tasks as structured artifacts. Projects that use it keep the plan of large work in it, as described in the [Development Lifecycle](/ai-development/development-lifecycle#openspec). Sparkdock installs it as an npm package. Verify with:
 
 ```bash
 openspec --version
 ```
 
-OpenSpec is covered in detail on its own page: **[Spec-Driven Development](/ai-development/spec-driven-development)**.
+Commands and setup are covered in the **[OpenSpec reference](/ai-development/openspec-reference)**.
 
 ## Other CLI tools
 

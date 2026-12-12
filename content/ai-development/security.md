@@ -7,6 +7,7 @@ Sort: 25
 
 - **Never put credentials, personal data, or client secrets in prompts.** Treat prompts like emails.
 - **Human review is the primary safeguard.** No configuration replaces reading what the agent changed before you commit it.
+- **High-risk changes get a second reviewer.** Continuous integration (CI) runs security scans on every merge request, and changes to a project's high-risk paths need a second person who knows the area.
 - **The organization's managed policy sets the guardrails.** It read-blocks secret files and defines which operations need confirmation, and you cannot override it from a session.
 - **Your data is not used for training** on the commercial plans we use for work.
 - **If a secret is committed**: revoke first, clean history second, notify the team.
@@ -17,6 +18,7 @@ Sort: 25
 - [Prompt hygiene](#prompt-hygiene)
 - [Agent permissions](#agent-permissions)
 - [Protecting sensitive files](#protecting-sensitive-files)
+- [Reviewing agent output](#reviewing-agent-output)
 - [Data handling by provider](#data-handling-by-provider)
 - [If something goes wrong](#if-something-goes-wrong)
 - [References](#references)
@@ -75,6 +77,14 @@ Permission rules reduce the risk, they do not remove it. These are the safeguard
 - **Scope the session.** Start the agent in the project directory rather than your home directory, so unrelated repositories and credentials are out of reach.
 
 For anyone working under a [GitHub Copilot seat exception](/ai-development/claude-code-usage#support-boundary), one limitation is worth knowing: Copilot's [content exclusion](https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot) applies only to inline completions and IDE chat. It does **not** apply to the Copilot CLI, the Copilot coding agent, or agent mode in IDE chat. Content exclusion is configured at the organization level for `.env` files and other sensitive paths, but do not treat it as protection for agentic work.
+
+## Reviewing agent output
+
+Security flaws in generated code do not disappear as models improve, so agent output gets the same security checks as any other code. Every merge request follows the [Development Lifecycle](/ai-development/development-lifecycle), with three safeguards aimed at security:
+
+- **CI runs security scans.** Dependency, secret, and static analysis scans run on every merge request. A finding is fixed or explained in the merge request before review.
+- **Each project lists its high-risk paths.** The project's `AGENTS.md` names the code that handles authentication or authorization, credentials or secrets, client or personal data, payments, database migrations, and anything applied to shared infrastructure.
+- **High-risk changes get a second reviewer.** A change to those paths carries the `risk::high` label and needs a second human reviewer who knows the area, whatever its size.
 
 ## Data handling by provider
 

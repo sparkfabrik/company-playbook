@@ -7,7 +7,7 @@ Sort: 50
 
 An Architecture Decision Record (ADR) is a short markdown file that captures one architecturally significant decision: the context that forced it, what was decided, and its consequences. ADRs live in the project repository under `doc/adr`, numbered chronologically, and each carries a YAML frontmatter block so tooling and coding agents can index them. You write one when you make a choice that shapes the system; you read them before contradicting one.
 
-ADRs complement [Spec-Driven Development](/ai-development/spec-driven-development): specs drive the work on a feature, ADRs record the standing choices of the whole system. A spec is archived when the feature ships; an ADR stays relevant for the life of the project.
+ADRs are part of the [Development Lifecycle](/ai-development/development-lifecycle): the plan of a piece of work ends as ADRs and issues, and accepted ADRs bind both people and coding agents. On large work the ADRs are merged before any code.
 
 ## Why we record decisions
 
@@ -16,7 +16,7 @@ A codebase shows what was built, never why. Six months after a choice, the conte
 Recording decisions pays off three ways:
 
 - **Nobody re-litigates settled questions.** When a record says "we moved away from X because Y", the team (and its AI agents) stops proposing X every quarter. The choice was conscious, and the record proves it.
-- **Changes happen with the context in hand.** A decision made under constraints that no longer hold can be reversed deliberately, with a new record superseding the old one. The old record stays: knowing what *was* decided, and why, is part of the system's history.
+- **Changes happen with the context in hand.** A decision made under constraints that no longer hold can be reversed deliberately, with a new record superseding the old one. The old record stays: knowing what _was_ decided, and why, is part of the system's history.
 - **Coding agents stop guessing.** An agent that can read "layouts are built with component A, not framework B" does not generate framework B code. Without the record, it guesses from the code and sometimes guesses against a deliberate choice. We have seen an agent "fix" a cache bug by disabling the module that implemented the caching, because nothing told it the module was a decision.
 
 ## When to write one (and when not to)
@@ -25,7 +25,9 @@ An ADR records an **architecturally significant** decision: one that affects str
 
 Good ADR material: which frontend framework, which CSS strategy, how configuration is deployed, which module owns a cross-cutting concern, why a platform service was adopted or abandoned.
 
-Not ADR material: a button color, a refactoring that changes no contract, anything a linter already enforces, feature-level requirements (that is a spec).
+Not ADR material: a button color, a refactoring that changes no contract, anything a linter already enforces, feature-level requirements (those are the issue's acceptance criteria).
+
+**ADRs record technical decisions only.** A product rule the issue leaves open (what a member pays, how long something lasts) goes back to the issue owner as a question. Neither a person nor an agent settles it in an ADR.
 
 If the team would want to know about the choice a year from now before changing it, write the record. If it only matters until the merge request is merged, it belongs in the MR description.
 
@@ -33,7 +35,7 @@ If the team would want to know about the choice a year from now before changing 
 
 We follow [Michael Nygard's format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions): Title, Status, Context, Decision, Consequences. One or two pages, full sentences, written as a conversation with a future developer.
 
-Records live in `doc/adr/`, named `NNNN-short-noun-phrase.md` and numbered chronologically. Numbers are never reused: a reversed decision is marked **superseded** by the record that replaces it, and both stay in the repository.
+Records live in `doc/adr/`, named `NNNN-short-noun-phrase.md` and numbered chronologically. A record is **proposed** until its merge request is merged, then **accepted**. Numbers are never reused, and an accepted record is never edited to change the decision: a reversed decision is marked **superseded** by the record that replaces it, and both stay in the repository.
 
 On top of the Nygard body, every record carries a **YAML frontmatter block**:
 
@@ -66,22 +68,28 @@ The frontmatter mirrors the body (`title` is the H1, `status` and `date` match t
 
 The frontmatter exists because machines read it:
 
-- **The generated `AGENTS.md` lists every record.** On Firestarter projects, the SparkFabrik Composer plugin scans `doc/adr` on every package run and appends an "Architecture Decision Records" table of contents (linked title plus description) to the generated `AGENTS.md`. An agent entering the codebase sees the decisions in its very first context load, without scanning directories.
+- **The generated `AGENTS.md` lists accepted records only.** On Firestarter projects, the SparkFabrik Composer plugin scans `doc/adr` on every package run and adds the accepted records to the generated `AGENTS.md`, each as a linked title and one line, or a link to the ADR index. An agent entering the codebase sees the decisions in its very first context load without filling its context with every record.
 - **Packages ship base decision sets.** Infrastructure packages contribute the standing decisions of their stack (one subfolder per package under `doc/adr`), so a new project starts with its foundational choices already recorded instead of an empty folder.
 - **The `adr-creator` skill writes the standard.** The shared [sf-agents-harness](https://github.com/sparkfabrik/sf-agents-harness) skill walks you through creating a record conversationally, writes the frontmatter, backfills it on legacy records, and keeps the index current.
 
-## ADRs and Spec-Driven Development
+## Accepted ADRs bind agents
 
-The two artifacts answer different questions and have different lifetimes:
+Every project's `AGENTS.md` states the rule: accepted ADRs are binding, proposed ones are not, and an agent that finds a conflict between the code it is asked to write and an accepted ADR stops and asks. The same holds for people: to work against a decision, write a superseding record first.
 
-- **A spec** captures the requirements and design of one change. It guides the implementation, and once the change ships it is archived. Specs live with the feature (often inside the module they describe).
-- **An ADR** captures a system-level choice. It constrains all future changes, including the specs written for them, until a new record supersedes it.
+## ADRs in the development lifecycle
 
-A useful rule of thumb from practice: if you are choosing *between technologies or structures*, it is an ADR; if you are describing *what a feature must do*, it is a spec. A large piece of work often produces both: one ADR for the structural choice, one spec per feature built on top of it.
+The [Development Lifecycle](/ai-development/development-lifecycle) decides when a record is written and merged:
+
+- **Large work: ADRs before code.** The ADRs go in their own merge request, reviewed and merged before implementation starts. A throwaway spike may come before that merge request to test an option.
+- **Standard work: ADR in the first merge request.** When a structural decision appears, its record rides in the first merge request of the change.
+- **Decisions that fail are superseded.** A decision that fails during the work gets a new record that supersedes it; the accepted record is not edited.
+
+If you are choosing _between technologies or structures_, it is an ADR; if you are describing _what a feature must do_, it is an acceptance criterion on the issue.
 
 ## Getting started on a project
 
 1. Create `doc/adr/` (Firestarter projects get it scaffolded, along with `doc/how-to/` and `doc/reference/`).
 2. Make the first record the meta-decision "Record architecture decisions" (the `adr-creator` skill or `adr init` creates it).
-3. Write a record whenever a significant choice is made, ideally in the same merge request as the change it explains.
-4. Before working against an existing decision, read its record; to change it, write a superseding one rather than editing history.
+3. Add the rule that accepted ADRs bind agents to the project's `AGENTS.md`.
+4. Write a record whenever a significant choice is made: in its own merge request, merged before the code, for large work; in the first merge request of the change for standard work.
+5. Before working against an existing decision, read its record; to change it, write a superseding one rather than editing history.
