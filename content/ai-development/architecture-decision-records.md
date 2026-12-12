@@ -7,7 +7,7 @@ Sort: 50
 
 An Architecture Decision Record (ADR) is a short markdown file that captures one architecturally significant decision: the context that forced it, what was decided, and its consequences. ADRs live in the project repository under `doc/adr`, numbered chronologically, and each carries a YAML frontmatter block so tooling and coding agents can index them. You write one when you make a choice that shapes the system; you read them before contradicting one.
 
-ADRs are part of the [Development Lifecycle](/ai-development/development-lifecycle): the plan of a piece of work ends as ADRs and issues, and accepted ADRs bind both people and coding agents. On large work the ADRs are merged before any code.
+ADRs are part of the [Development Lifecycle](/ai-development/development-lifecycle): the plan of a piece of work ends as ADRs and issues, and accepted ADRs bind both people and coding agents. Any work that needs an ADR is large work, and its ADRs are merged before any code.
 
 ## Why we record decisions
 
@@ -27,7 +27,7 @@ Good ADR material: which frontend framework, which CSS strategy, how configurati
 
 Not ADR material: a button color, a refactoring that changes no contract, anything a linter already enforces, feature-level requirements (those are the issue's acceptance criteria).
 
-**ADRs record technical decisions only.** A product rule the issue leaves open (what a member pays, how long something lasts) goes back to the issue owner as a question. Neither a person nor an agent settles it in an ADR.
+**ADRs record technical decisions only.** A product rule the issue leaves open (what a member pays, how long something lasts) goes back to the issue author as a question. Neither a person nor an agent settles it in an ADR.
 
 If the team would want to know about the choice a year from now before changing it, write the record. If it only matters until the merge request is merged, it belongs in the MR description.
 
@@ -35,7 +35,7 @@ If the team would want to know about the choice a year from now before changing 
 
 We follow [Michael Nygard's format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions): Title, Status, Context, Decision, Consequences. One or two pages, full sentences, written as a conversation with a future developer.
 
-Records live in `doc/adr/`, named `NNNN-short-noun-phrase.md` and numbered chronologically. A record is **proposed** until its merge request is merged, then **accepted**. Numbers are never reused, and an accepted record is never edited to change the decision: a reversed decision is marked **superseded** by the record that replaces it, and both stay in the repository.
+Records live in `doc/adr/`, named `NNNN-short-noun-phrase.md` and numbered chronologically. A record is **proposed** while its merge request is open and **accepted** once it merges. The author switches the status to accepted in both the frontmatter and the body before the merge, and the approver checks it in the revision being merged: a record merged as proposed stays nonbinding for every agent that reads it. Numbers are never reused, and an accepted record is never edited to change the decision: a reversed decision is marked **superseded** by the record that replaces it, and both stay in the repository.
 
 On top of the Nygard body, every record carries a **YAML frontmatter block**:
 
@@ -80,8 +80,8 @@ Every project's `AGENTS.md` states the rule: accepted ADRs are binding, proposed
 
 The [Development Lifecycle](/ai-development/development-lifecycle) decides when a record is written and merged:
 
-- **Large work: ADRs before code.** The ADRs go in their own merge request, reviewed and merged before implementation starts. A throwaway spike may come before that merge request to test an option.
-- **Standard work: ADR in the first merge request.** When a structural decision appears, its record rides in the first merge request of the change.
+- **ADRs before code.** A structural or hard-to-reverse decision makes the work large. Its ADRs go in their own merge request, together with the plan, reviewed and merged before implementation starts. That merge request references the issue without closing it. A throwaway spike may come before it to test an option.
+- **A decision found during the build stops the build.** The developer re-sizes the work as large and merges the ADR before continuing.
 - **Decisions that fail are superseded.** A decision that fails during the work gets a new record that supersedes it; the accepted record is not edited.
 
 If you are choosing _between technologies or structures_, it is an ADR; if you are describing _what a feature must do_, it is an acceptance criterion on the issue.
@@ -91,5 +91,5 @@ If you are choosing _between technologies or structures_, it is an ADR; if you a
 1. Create `doc/adr/` (Firestarter projects get it scaffolded, along with `doc/how-to/` and `doc/reference/`).
 2. Make the first record the meta-decision "Record architecture decisions" (the `adr-creator` skill or `adr init` creates it).
 3. Add the rule that accepted ADRs bind agents to the project's `AGENTS.md`.
-4. Write a record whenever a significant choice is made: in its own merge request, merged before the code, for large work; in the first merge request of the change for standard work.
+4. Write a record whenever a significant choice is made, in its own merge request, merged before the code that depends on it.
 5. Before working against an existing decision, read its record; to change it, write a superseding one rather than editing history.

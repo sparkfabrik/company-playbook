@@ -3,7 +3,7 @@ Description: Spec-Driven Development with OpenSpec for AI coding assistants
 Sort: 40
 */
 
-> **Note**: Spec-Driven Development is optional since 2026-12-12. The default way of working with coding agents is the [Development Lifecycle](/ai-development/development-lifecycle), which keeps OpenSpec only for the plan of large work, without behavior specs.
+> **Note**: Spec-Driven Development is optional since 2026-12-12. The default way of working with coding agents is the [Development Lifecycle](/ai-development/development-lifecycle), which keeps the plan of large work in `doc/plans/issue-<n>.md`. A project that already uses OpenSpec MAY keep that plan as an OpenSpec change instead, with no behavior specs, deleted when the epic closes rather than archived, as described in [Using OpenSpec for large plans](/ai-development/openspec-reference#using-openspec-for-large-plans). The spec and archive workflow on this page applies only to projects that choose full Spec-Driven Development.
 
 ## TL;DR
 

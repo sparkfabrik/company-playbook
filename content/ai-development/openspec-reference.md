@@ -3,7 +3,7 @@ Description: OpenSpec concepts, commands, and project file structure
 Sort: 45
 */
 
-> **Note**: OpenSpec is optional since 2026-12-12. The default way of working with coding agents is the [Development Lifecycle](/ai-development/development-lifecycle). When a project uses OpenSpec, it holds the plan of large work without behavior specs, as described in [Using OpenSpec for large plans](#using-openspec-for-large-plans).
+> **Note**: OpenSpec is optional since 2026-12-12. The default way of working with coding agents is the [Development Lifecycle](/ai-development/development-lifecycle). A project that already uses OpenSpec MAY keep the plan of large work as an OpenSpec change instead of `doc/plans/issue-<n>.md`, with no behavior specs and deleted at close, as described in [Using OpenSpec for large plans](#using-openspec-for-large-plans). The spec and archive workflow on the rest of this page applies only to projects that choose full Spec-Driven Development.
 
 ## TL;DR
 
@@ -248,7 +248,7 @@ To generate the integration for another assistant as well, pass it to the same f
 
 ## Using OpenSpec for large plans
 
-In the [Development Lifecycle](/ai-development/development-lifecycle), a project MAY keep the plan of large, multi-session work as an OpenSpec change instead of a plain plan file. The change carries no behavior specs: the Architecture Decision Records (ADRs) keep the why and the tests keep the behavior.
+In the [Development Lifecycle](/ai-development/development-lifecycle), a project that already uses OpenSpec MAY keep the plan of large work as an OpenSpec change instead of `doc/plans/issue-<n>.md`. The change carries no behavior specs: the Architecture Decision Records (ADRs) keep the why and the tests keep the behavior.
 
 **Set up a schema without specs.** Create a project-local schema with only the proposal, design, and tasks artifacts, and make it the project default:
 
@@ -264,7 +264,7 @@ Schema commands are marked experimental in the OpenSpec CLI, so check `openspec 
 - **`design.md`**: the decisions, with links to the ADRs that record them
 - **`tasks.md`**: one task group per child issue, ending with a short log of surprises and decisions updated as the work goes
 
-The change is reviewed in the ADR-only merge request, or in its own merge request, before implementation starts. An agent that resumes the work reads the change folder and the ticked task list and continues where the last session stopped.
+The change is reviewed and merged with the ADRs, in their own merge request, before implementation starts. That merge request references the issue without closing it. An agent that resumes the work reads the change folder and the ticked task list and continues where the last session stopped.
 
 **Close it without archiving.** When the epic closes, move each logged surprise or decision into an ADR or the epic's closing comment, note the last commit that held the change, and delete the change folder.
 
