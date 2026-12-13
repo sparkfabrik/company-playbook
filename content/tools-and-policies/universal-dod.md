@@ -34,7 +34,7 @@ Still, there are some universal principles we apply to all and every projects, a
 
 When working on a SparkFabrik project, a task is done, and ready for validation, when:
 
-- **The related PR/MR is linked to an actual issue** on the tracker of choice, using our standard notation `refs <url>: <description>.` or a different one for the specific project, if so agreed, like [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/)
+- **The related PR/MR is linked to an actual issue** on the tracker of choice, with commits following [Conventional Commits](/procedures/git-workflow#conventional-commits) and a fully qualified issue reference in the footer, unless the project has agreed on a different notation.
 - **CI is working as expected**, any new job that is deemed necessary for the feature is in place, **without significant impacts on the total time** it takes to run the related pipeline.
 - **All the tasks** and dependent services needed to build the feature in the local development environment **are automated and integrated** (no manual tasks to be performed to build from scratch).
 - In case some tasks are not automatable, **clear instructions are provided at the end of the local build process as console outputs**.
