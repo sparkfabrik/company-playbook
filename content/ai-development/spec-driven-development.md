@@ -3,13 +3,15 @@ Description: Spec-Driven Development with OpenSpec for AI coding assistants
 Sort: 40
 */
 
+> **Note**: Spec-Driven Development is optional since 2026-12-12. The default way of working with coding agents is the [Development Lifecycle](/ai-development/development-lifecycle), which keeps the plan of large work in `doc/plans/issue-<n>.md`. A project that already uses OpenSpec MAY keep that plan as an OpenSpec change instead, with no behavior specs, deleted when the epic closes rather than archived, as described in [Using OpenSpec for large plans](/ai-development/openspec-reference#using-openspec-for-large-plans). The spec and archive workflow on this page applies only to projects that choose full Spec-Driven Development.
+
 ## TL;DR
 
-Write specs before code: capture intent, requirements, and design decisions in your repository before generating any code. This page explains the methodology and the reasoning behind it.
+Spec-Driven Development captures intent, requirements, and design decisions as spec artifacts in your repository before generating code. This page explains the methodology for projects that choose it.
 
-Ready to get started? Pick a framework:
+The framework we support for it:
 
-- **[OpenSpec](/ai-development/openspec-reference)** — our current choice, lightweight and brownfield-first
+- **[OpenSpec](/ai-development/openspec-reference)**: lightweight and brownfield-first
 
 ## Table of Contents
 
@@ -23,7 +25,7 @@ Ready to get started? Pick a framework:
 
 ## What is Spec-Driven Development
 
-Spec-Driven Development (SDD) is an emerging approach where you **agree on what to build before any code is written**, capturing intent, requirements, and design decisions in specification artifacts that live in your repository alongside the code. The term [covers a spectrum](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) of practices: writing a throwaway spec for a single task, maintaining specs as living artifacts that evolve with the codebase, or treating specs as the only source file and never touching code directly. Our approach is **spec-first and spec-anchored**: we write specs before implementation and keep them as the source of truth, but developers still work with code directly.
+Spec-Driven Development (SDD) is an emerging approach where you **agree on what to build before any code is written**, capturing intent, requirements, and design decisions in specification artifacts that live in your repository alongside the code. The term [covers a spectrum](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) of practices: writing a throwaway spec for a single task, maintaining specs as living artifacts that evolve with the codebase, or treating specs as the only source file and never touching code directly. OpenSpec is **spec-first and spec-anchored**: specs are written before implementation and kept alongside the code, while developers still work with code directly. In our [Development Lifecycle](/ai-development/development-lifecycle) the durable records are the Architecture Decision Records (ADRs), the issues and the tests, not the specs.
 
 This is not waterfall. There are no rigid phase gates or months of upfront planning. The idea is to spend a small amount of time thinking things through, then start building. When things change (and they will), you update the specs and keep going. The specs evolve with the code.
 
@@ -45,20 +47,20 @@ SDD is built around a few key principles:
 - **Easy, not complex**: lightweight setup, minimal ceremony
 - **Brownfield-first**: works with existing, already-running codebases, not just greenfield projects
 
-### Our current choice
+### Tooling
 
-Spec-Driven Development is an emerging practice and the tooling around it is evolving fast. We currently use [OpenSpec](https://openspec.dev) because it aligns with our needs: lightweight, brownfield-first, tool-agnostic, and focused on specs as persistent context that live in the repository alongside code. But we're not locked in. This is an experimental field, and we will re-evaluate our approach as it matures.
+Spec-Driven Development is an emerging practice and the tooling around it is evolving fast. Projects that use it work with [OpenSpec](https://openspec.dev): lightweight, brownfield-first, tool-agnostic, and focused on specs as persistent context that live in the repository alongside code.
 
-One alternative worth knowing about is the [BMad Method](https://docs.bmad-method.org/) (Build More Architect Dreams), an open-source AI-driven development framework that covers the full lifecycle — from brainstorming and product analysis through architecture, story breakdown, and agentic implementation — using specialized AI agents at each phase. Where OpenSpec focuses on capturing and maintaining specifications, BMad provides a broader structured workflow around the entire development process. If you've used it or want to experiment with it, bring what you learn back to the team.
+One alternative worth knowing about is the [BMad Method](https://docs.bmad-method.org/) (Build More Architect Dreams), an open-source AI-driven development framework that covers the full lifecycle (from brainstorming and product analysis through architecture, story breakdown, and agentic implementation) using specialized AI agents at each phase. Where OpenSpec focuses on capturing and maintaining specifications, BMad provides a broader structured workflow around the entire development process. If you've used it or want to experiment with it, bring what you learn back to the team.
 
 ### Why it matters now
 
 AI coding assistants have fundamentally changed the economics of writing software. Generating hundreds of lines of code takes seconds, not hours. But this shift creates a new problem: **the bottleneck is no longer typing code; it's figuring out what to build and verifying that it's correct**.
 
 > _"Writing code is cheap now — but delivering good code remains significantly more expensive. Good code works, we know it works, it solves the right problem, it's protected by tests, and it's documented."_
-> — Simon Willison, [Agentic Engineering Patterns](https://simonwillison.net/guides/agentic-engineering-patterns/code-is-cheap/)
+> Simon Willison, [Agentic Engineering Patterns](https://simonwillison.net/guides/agentic-engineering-patterns/code-is-cheap/)
 
-Without specs, requirements live only in chat history. Context evaporates between sessions. A new team member (or even you, two weeks later) has no record of what the system is supposed to do or why a decision was made. AI agents become unpredictable when the only input is a vague prompt and a codebase with no documented intent.
+Without written intent, requirements live only in chat history. Context evaporates between sessions. A new team member (or even you, two weeks later) has no record of what the system is supposed to do or why a decision was made. AI agents become unpredictable when the only input is a vague prompt and a codebase with no documented intent.
 
 Specs solve this by creating **persistent context**. They live in the repository, survive session changes, and are readable by any agent or developer who comes along later. Every AI assistant that touches the project can read the specs, understand the intent, and produce code that aligns with it, so you never have to re-explain the same decision twice.
 
@@ -161,7 +163,7 @@ AI:  Starting task 1 of 4: Add rate limit configuration...
 
 The AI works through tasks one at a time. Between tasks, you can review the changes, run tests, and commit. It's a conversation, not an autonomous batch job. If a task produces something you don't like, undo it and re-run `/opsx:apply` (see [When things don't go as planned](#when-things-dont-go-as-planned)).
 
-**4. Archive**: merge specs into the source of truth:
+**4. Archive**: merge the delta specs into the main specs:
 
 ```
 You: /opsx:archive
@@ -180,7 +182,7 @@ For the full list of commands, concepts, and project file structure, see the **[
 Nothing is irreversible until you archive. If something goes wrong during implementation:
 
 - **Task produces bad code**: undo the changes (git), edit the task description or design in the artifacts, and re-run `/opsx:apply`. The AI will pick up where you left off.
-- **Requirements change mid-flight**: edit the spec and proposal artifacts directly (they're just Markdown files), then continue applying. The artifacts are the source of truth for the AI, so updating them updates the plan.
+- **Requirements change mid-flight**: edit the spec and proposal artifacts directly (they're just Markdown files), then continue applying. The AI works from the artifacts, so updating them updates the plan.
 - **Need to rethink the approach**: run `/opsx:explore` again at any point. You can explore as many times as you want without affecting existing artifacts.
 - **Archived too early**: the archived change is still in `openspec/changes/archive/`. You can reference it, but you'll need to create a new change to make further modifications to the specs.
 

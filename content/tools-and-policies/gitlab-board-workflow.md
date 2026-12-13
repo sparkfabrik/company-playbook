@@ -11,6 +11,7 @@ Sort: 120
   - [Issue type](#issue-type)
   - [Workflow markers](#workflow-markers)
   - [Subteams accountabilities](#subteams-accountabilities)
+- [Epics](#epics)
 - [Assignees](#assignees)
 - [Pro Tips](#pro-tips)
 
@@ -28,10 +29,10 @@ The main goal, when you set up your columns, is to represent the **minimum set o
 Here is an example of a barebone workflow setup:
 
 1. **Open:** This column is provided by Gitlab out-of-the-box and works as a **Product Backlog**. It lists all incoming issues or tasks in order of priority. The team should regularly review this column to make sure what's on top is reviewed, refined and estimated.  
-It's a good idea to tell issues which requirements are complete enough to be taken in charge from issues that still require analysis.
+   It's a good idea to tell issues which requirements are complete enough to be taken in charge from issues that still require analysis.
 
 1. **To do:** When a team plans a new iteration, they move the cards from the `Open` column in `To Do`. This represents the team's commitment.  
-Each team member can then pull tasks from `To Do`, moving them to the `Doing` column, either choosing the ones that are assigned to them or choosing from the unassigned ones.
+   Each team member can then pull tasks from `To Do`, moving them to the `Doing` column, either choosing the ones that are assigned to them or choosing from the unassigned ones.
 
 1. **Doing:** This column represents the work-in-progress. We don't want this column to grow too large, since too much WIP is detrimental to the delivery flow. When an issue is done (see our [Universal Definition of Done (UDoD)](/tools-and-policies/universal-dod)), the assignee can move it to the next column.
 
@@ -42,13 +43,13 @@ Such a board is based on a "pull" approach, heavily inspired by Kanban.
 Each project has its needs though, and this basic schema can be extended to reflect ownerships or states that have specific policies. Here are a couple of examples that pop up frequently in our projects:
 
 1. **Backlog:** Typical in maintenance projects where external Clients directly file requests to the issue tracker, this column represents the actual backlog and works as a separation layer between the flow of unreviewed requests in `Open` status, that may not require work by the team (for example a support request that may be addressed by pointing out the documentation) and the actual work to do.  
-If you add such a column, make sure to have a clear policy about who is watching the `Open` issues to rule them in or out of the Backlog!
+   If you add such a column, make sure to have a clear policy about who is watching the `Open` issues to rule them in or out of the Backlog!
 
 1. **Validation:** When the customer, stakeholders or a QA team want to validate your work before closing the related issue, having such a column comes in handy. It makes clear that the ownership of the issue passes from the team members to the reviewers. Beware this column may bring two problems. First, it is pretty common for queues to form in there, especially if the customer is doing the validation. Second, it may introduce bouncing of non-validated issues while the team works on the `Doing` stuff, forcing to context-switch, increasing WIP and creating conflicting priorities.  
-If you add such a column, make sure your requirements are very well written (add extensive use cases and acceptance criteria) so you can cover them with automated tests and make sure what the customer will validate! This will lower the bounce rate and increase the quality of your work.
+   If you add such a column, make sure your requirements are very well written (add extensive use cases and acceptance criteria) so you can cover them with automated tests and make sure what the customer will validate! This will lower the bounce rate and increase the quality of your work.
 
 1. **Staged**:** Some projects are bound to batch-deploys (that is, you don't deploy validated stuff right away but things go to production in large batches instead). This may depend on constraints like marketing, continuity of delivery or other customer preferences. In these cases, you want to make sure what's in production and what's not. Moving validated stuff to a `Staged` column may be a good idea, so everyone can visualize how large the next deployment is growing. The more stuff you deploy at once, the more risk you pile up (finding the root cause for a bug on a large scope is harder than on a small scope!).  
-Beware that if you add such a column you are "informing" the whole team that it's acceptable to queue stuff ready for production, so use it only if you are forced by circumstances!
+   Beware that if you add such a column you are "informing" the whole team that it's acceptable to queue stuff ready for production, so use it only if you are forced by circumstances!
 
 ## Labels
 
@@ -76,6 +77,8 @@ Here we provide the most common cases we use labels for. Labels may be configure
 
 1. **Rejected:** This label is used to indicate that a task has been rejected. It's typically used when a task has been evaluated by both parties and determined not to be necessary or feasible.
 
+1. **risk::high:** This label marks a change that touches authentication or authorization, credentials or secrets, client or personal data, payments, database migrations, or shared infrastructure. Its merge request gets one independent agent review, as described in the [Development Lifecycle](/ai-development/development-lifecycle#high-risk-changes).
+
 1. **Estimate approved:** This label is used for issues that have been estimated and approved for implementation. It's typically used in maintenance (but also on projects) when a task has been scoped and cost-estimated, and both parties have agreed on the estimated effort required. This may be part of a "Definition of Ready", together with thorough, complete requirements.
 
 ### Subteams accountabilities
@@ -83,6 +86,24 @@ Here we provide the most common cases we use labels for. Labels may be configure
 No examples here but from time to time it may be useful to tell issues that require specific skills or pertain to specific areas of the implementation, like **Frontend**, **Backend**, **API**, **Angular**, etc.
 
 Consider using those only when required because well... less is more. A cluttered board becomes unreadable and useless.
+
+## Epics
+
+Large work turns its issue into an epic with child issues, each child sized for one merge request (see the [Development Lifecycle](/ai-development/development-lifecycle)). GitLab Community Edition (CE) has no native epics, so we model them with plain issues:
+
+- **The epic is an issue.** Its title starts with `[EPIC]` and it carries the `EPIC` label.
+- **The epic holds a task list of its children.** Each line references one child issue with its fully qualified reference (`group/project#123`), so the link works across projects, and dependencies between children are written as text next to them. Tick a line when its child closes.
+- **Each child points back.** Its description opens with `Part of group/project#<epic>` (right after the AI attribution header when an agent writes it), and the child is linked to the epic as a related issue (`relates_to`).
+
+```markdown
+## Child issues
+
+- [x] acme/backend#101 Add the rate limit configuration
+- [ ] acme/backend#102 Enforce the limit on public endpoints (after acme/backend#101)
+- [ ] acme/frontend#103 Show the 429 error message
+```
+
+The epic is closed with a comment once its children meet the epic's acceptance criteria. Closed children alone are not enough: a child can close without delivering what the epic needs. The merge request that delivers the plan and the Architecture Decision Records references the epic issue without closing it.
 
 ## Assignees
 
@@ -99,5 +120,5 @@ Of course, this is more of a suggestion than an actual rule. Just remember to al
 
 Just two closing tips to get the most out of your project board.
 
-* When you review the work done (during daily standups, planning or review), read the project board from right to left. The most important thing is to close the work that's in progress, not to pile more half-baked work in a queue. Do you have a card in validation for days? Maybe you can ping the client and make yourself available for a joint review. Do you need to pair with a busy colleague to close an issue that's "on hold"? Declare it and work with the team to find a solution. Remember, moving things to "Done" (at the right pace and with high quality) is the single most important thing to focus on during delivery.
-* Always make your policies explicit. Gitlab offers little help on this in the board view, but at least keeping a short wiki page up to date with the meaning of each column, who is in charge and how you move stuff from the one to the next (triggers, gates, checks, responsible, etc) is a good starting point. It's also something you can update during your retrospective if you decide to evolve your workflow rules.
+- When you review the work done (during daily standups, planning or review), read the project board from right to left. The most important thing is to close the work that's in progress, not to pile more half-baked work in a queue. Do you have a card in validation for days? Maybe you can ping the client and make yourself available for a joint review. Do you need to pair with a busy colleague to close an issue that's "on hold"? Declare it and work with the team to find a solution. Remember, moving things to "Done" (at the right pace and with high quality) is the single most important thing to focus on during delivery.
+- Always make your policies explicit. Gitlab offers little help on this in the board view, but at least keeping a short wiki page up to date with the meaning of each column, who is in charge and how you move stuff from the one to the next (triggers, gates, checks, responsible, etc) is a good starting point. It's also something you can update during your retrospective if you decide to evolve your workflow rules.

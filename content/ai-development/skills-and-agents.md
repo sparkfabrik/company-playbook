@@ -114,7 +114,7 @@ Claude Code discovers profiles from `.claude/agents/` in the project and `~/.cla
 sjust sf-harness-status
 ```
 
-The report covers the enabled skill categories, every installed skill with whether it is up to date, and the OpenSpec integration. Skills are labelled by origin:
+The report covers the enabled skill categories, every installed skill with whether it is up to date, and the OpenSpec integration for projects that use it. Skills are labelled by origin:
 
 - **managed**: synced from the shared catalog, updated automatically
 - **user**: installed locally by you, not managed by sparkdock
@@ -134,7 +134,7 @@ This clones (or pulls) the latest catalog and syncs system resources to their lo
 
 ## Project-level skills
 
-Project-level skills live in your repository and are only active when working on that project. Skills are often paired with **slash commands**: OpenSpec, for example, generates both skills and the matching `/opsx:*` commands.
+Project-level skills live in your repository and are only active when working on that project. Skills are often paired with **slash commands**: OpenSpec, an optional tool, generates both skills and the matching `/opsx:*` commands.
 
 | Resource       | Directory           |
 | -------------- | ------------------- |
@@ -144,8 +144,8 @@ Project-level skills live in your repository and are only active when working on
 
 You do not usually create these from scratch. They come from:
 
-1. **OpenSpec:** `openspec init --tools claude` generates the project skills and the `/opsx:*` commands.
-2. **The shared catalog:** domain-specific skills that you copy into your project.
+1. **The shared catalog:** domain-specific skills that you copy into your project.
+2. **OpenSpec**, in projects that use it: `openspec init --tools claude` generates the project skills and the `/opsx:*` commands.
 
 ## The shared catalog
 
